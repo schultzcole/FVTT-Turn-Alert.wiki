@@ -44,9 +44,9 @@ const combatData = game.combat.data;
 const alertData = {
     combatId: combatData._id, // add to the current combat
     createdRound: combatData.round, // set the round that the alert was created in
+    turnId: game.combat.turns[combatData.turn]._id, // add to the current combatant's turn
     round: 5, // set what round the alert will trigger on. This is the default, it can be changed in the config dialog
     roundAbsolute: false, // indicates that the "round" is relative to the "createdRound"
-    turnId: game.combat.turns[combatData.turn]._id, // add to the current combatant's turn
     message: "Dragon Breath Weapon", // the message
     userId: game.userId, // indicates the user that created the alert
     recipientIds: [ game.userId ] // whisper the message to the current user only
