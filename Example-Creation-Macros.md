@@ -8,7 +8,7 @@ const combatData = game.combat.data;
 const alertData = {
     combatId: combatData._id, // add the alert to the current combat
     createdRound: combatData.round, // the alert was created on the current round of combat
-    turnId: combatData.combatants[combatData.turn]._id, // the alert will trigger on the turn it was created on
+    turnId: game.combat.turns[combatData.turn]._id, // the alert will trigger on the turn it was created on
     round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
     roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
     message: "Shield", // the chat message that will be displayed when the alert is triggered
@@ -26,7 +26,7 @@ const combatData = game.combat.data;
 const alertData = {
     combatId: combatData._id, // add the alert to the current combat
     createdRound: combatData.round, // the alert was created on the current round of combat
-    turnId: combatData.combatants[combatData.turn]._id, // the alert will trigger on the turn it was created on
+    turnId: game.combat.turns[combatData.turn]._id, // the alert will trigger on the turn it was created on
     round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
     roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
     macro: "My Macro", // the name of the macro to run. this can also be the macro id if you have it (id is more reliable, just in case there are multiple macros with the same name)
@@ -46,7 +46,7 @@ const alertData = {
     createdRound: combatData.round, // set the round that the alert was created in
     round: 5, // set what round the alert will trigger on. This is the default, it can be changed in the config dialog
     roundAbsolute: false, // indicates that the "round" is relative to the "createdRound"
-    turnId: combatData.combatants[combatData.turn]._id, // add to the current combatant's turn
+    turnId: game.combat.turns[combatData.turn]._id, // add to the current combatant's turn
     message: "Dragon Breath Weapon", // the message
     userId: game.userId, // indicates the user that created the alert
     recipientIds: [ game.userId ] // whisper the message to the current user only
