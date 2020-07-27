@@ -38,7 +38,7 @@ TurnAlert.create(alertData);
 
 ***
 
-Set some default preset settings, then open the Turn Alert Configuration dialog to confirm, edit, and save the alert.
+Set some default preset settings, including setting the whisper recipient to be just the current user, then open the Turn Alert Configuration dialog to confirm, edit, and save the alert.
 ```js
 const combatData = game.combat.data;
 const alertData = {
