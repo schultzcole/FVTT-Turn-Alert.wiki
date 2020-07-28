@@ -19,7 +19,7 @@ A turn alert also requires the id of the turn that it will be added to, or null 
 #### Current Turn
 
 ```js
-const currentTurnId = game.combat.combatant._id;
+const turnId = game.combat.combatant._id;
 ```
 
 #### Specific Turn Number
