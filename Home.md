@@ -1,3 +1,7 @@
 Welcome to the Turn Alert wiki!
 
-This wiki should serve as a repository of information on how to use Turn Alert in more advanced ways, particularly programmatically.
+For information on how to use the UI of Turn Alert, please visit the [[User Guide]].
+
+For information on how to create Turn Alerts programmatically, visit the following pages:
+ - [[Turn Alert API]]
+ - [[Creating Turn Alerts with Macros]]
