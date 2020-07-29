@@ -48,7 +48,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
       expireAbsolute: false,
   }
   ```
-  - **`frequency`:** the number of rounds until the next repeat trigger. `1` means every round, `2` means every other round, etc.
+  - **`frequency`:** the number of rounds until the next repeat trigger. `1` means every round, `2` means every other round, etc. Weird things will happen if you make this less than 1.
     - *Default is `1`*
   - **`expire`:** the turn on which the repeating alert will expire. When `null`, the alert will never expire. Behavior of this property depends on `expireAbsolute`. When `expireAbsolute` is `true`, the alert will expire on the round number in `expire`. When `expireAbsolute` is `false`, the alert will expire `expire` rounds after the initial trigger round (as determined by `round` and `roundAbsolute`).
     - *Default is `null`*
