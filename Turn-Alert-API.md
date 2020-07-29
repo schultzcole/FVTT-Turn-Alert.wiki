@@ -116,6 +116,8 @@ Essentially the only methods on `TurnAlertConfig` that you need to be worried ab
 
 The `TurnAlertConfig` constructor takes in a turn alert object that matches the schema above, exactly like `TurnAlert#create`, except that if an `id` is defined, it will update the given alert, rather than creating a new one.
 
+The constructor will throw an error if the `combatId` provided in the turn alert data does not match any known combat instance.
+
 Basic usage should look like so:
 
 ```js
