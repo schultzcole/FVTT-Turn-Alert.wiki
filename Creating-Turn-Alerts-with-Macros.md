@@ -35,7 +35,7 @@ Please note that this snippet might not behave exactly as you want when multiple
 
 ```js
 const combatantName = "My Favorite Actor"; // Note that this is the *token name* not the *actor name*.
-const turnId = game.combat.turns.find(turn => turn.token.name === combatantName)._id; // Note that this will not handle duplicates
+const turnId = game.combat.turns.find(turn => turn.token.name === combatantName)._id;
 ```
 
 #### Specific Combatant (By Token)
