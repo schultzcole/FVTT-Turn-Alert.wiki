@@ -128,7 +128,8 @@ const alertData = {
     roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
     turnId: game.combat.combatant._id, // the alert will trigger on the turn it was created on
     message: "The basic-est", // the chat message that will be displayed when the alert is triggered
-    userId: game.userId // indicate the user that originally created the alert
+    userId: game.userId, // indicate the user that originally created the alert
+    recipientIds: [] // the message will be sent to all players
 }
 
 TurnAlert.create(alertData); // Create a new turn alert with no confirmation
@@ -163,7 +164,8 @@ const alertData = {
     roundAbsolute: true, // indicates that the "round" field is absolute
     turnId: null, // the alert will trigger at the top of the round
     message: "Round 10!",
-    userId: game.userId
+    userId: game.userId,
+    recipientIds: []
 }
 
 TurnAlert.create(alertData);
@@ -182,7 +184,8 @@ const alertData = {
     turnId: game.combat.combatant._id,
     endOfTurn: true, // the alert will trigger at the end of the turn, rather than the start
     message: "Occurs at the end of the turn!",
-    userId: game.userId
+    userId: game.userId,
+    recipientIds: []
 }
 
 TurnAlert.create(alertData);
@@ -205,7 +208,8 @@ const alertData = {
         frequency: 1 // the alert will repeat every round
     },
     message: "Triggers every turn",
-    userId: game.userId
+    userId: game.userId,
+    recipientIds: []
 }
 
 TurnAlert.create(alertData);
@@ -228,7 +232,8 @@ const alertData = {
         expireAbsolute: false // indicates that the expire round is relative to the initial trigger round
     },
     message: "Starts in 5 turns then repeats every turn for another 5 turns",
-    userId: game.userId
+    userId: game.userId,
+    recipientIds: []
 }
 
 TurnAlert.create(alertData);
@@ -248,7 +253,8 @@ const alertData = {
     roundAbsolute: false,
     turnId: game.combat.combatant._id,
     message: "Super basic, but editable!",
-    userId: game.userId
+    userId: game.userId,
+    recipientIds: []
 }
 
 new TurnAlertConfig(alertData).render(true); // Open the Turn Alert Configuration dialog with the data rather than creating a new alert.
