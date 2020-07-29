@@ -60,6 +60,15 @@ const roundNumber = 1;
 const roundAbsolute = false;
 ```
 
+#### Specific Round
+
+Triggers on the round number specified, not relative to the created round.
+
+```js
+const roundNumber = 10;
+const roundAbsolute = true;
+```
+
 #### Combatant's Next Turn
 
 Useful when applying an effect to a combatant and you want it to trigger on the token's next turn, even if their turn hasn't occurred yet in the current round.
@@ -69,7 +78,7 @@ Useful when applying an effect to a combatant and you want it to trigger on the 
 // assuming combatantTurnIndex is defined.
 const currentTurnIndex = game.combat.data.turn;
 const roundNumber = currentTurnIndex < combatantTurnIndex ? 0 : 1; // if we are currently before the combatant's turn, this round, otherwise next round.
-const roundAbsolute = true;
+const roundAbsolute = false;
 ```
 
 ##### When the combatant's turn ID is known
@@ -78,7 +87,7 @@ const roundAbsolute = true;
 const currentTurnIndex = game.combat.data.turn;
 const combatantTurnIndex = game.combat.turns.findIndex(turn => turn._id === turnId);
 const roundNumber = currentTurnIndex < combatantTurnIndex ? 0 : 1;
-const roundAbsolute = true;
+const roundAbsolute = false;
 ```
 
 ##### When the alert triggers at the end of the combatant's turn
@@ -86,46 +95,46 @@ const roundAbsolute = true;
 // assuming combatantTurnIndex is defined.
 const currentTurnIndex = game.combat.data.turn;
 const roundNumber = currentTurnIndex <= combatantTurnIndex ? 0 : 1; // if we are currently before or on the combatant's turn, this round, otherwise next round.
-const roundAbsolute = true;
+const roundAbsolute = false;
 ```
 
 ## Example Macros
+
+Each example has comments for parameters which are being newly introduced or used in a new way. Reference previous examples for a description of parameters without a comment.
 
 ### Basic Examples
 
 #### Message on the next round
 
-Create a new turn alert on the current combatant's turn that triggers at the start of the next turn with the message "Shield".
+Create a new turn alert on the **current combatant's turn** that triggers at the **start of the turn** in the next round with given **message**.
 
 ```js
-const combatData = game.combat.data;
 const alertData = {
-    combatId: combatData._id, // add the alert to the current combat
-    createdRound: combatData.round, // the alert was created on the current round of combat
+    combatId: game.combat.data._id, // add the alert to the current combat
+    createdRound: game.combat.data.round, // the alert was created on the current round of combat
     round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
     roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
     turnId: game.combat.combatant._id, // the alert will trigger on the turn it was created on
-    message: "Shield", // the chat message that will be displayed when the alert is triggered
+    message: "The basic-est", // the chat message that will be displayed when the alert is triggered
     userId: game.userId // indicate the user that originally created the alert
 }
 
-TurnAlert.create(alertData);
+TurnAlert.create(alertData); // Create a new turn alert with no confirmation
 ```
 
 #### Macro on the next round
 
-Create a new turn alert on the current combatant's turn that triggers at the start of the next turn that executes a macro called "My Macro".
+Create a new turn alert on the **current combatant's turn** that triggers at the **start of the turn** in the next round that **executes a macro** called "My Macro".
 
 ```js
-const combatData = game.combat.data;
 const alertData = {
-    combatId: combatData._id, // add the alert to the current combat
-    createdRound: combatData.round, // the alert was created on the current round of combat
-    round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
-    roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
-    turnId: game.combat.combatant._id, // the alert will trigger on the turn it was created on
+    combatId: game.combat.data._id,
+    createdRound: game.combat.data.round,
+    round: 1,
+    roundAbsolute: false,
+    turnId: game.combat.combatant._id,
     macro: "My Macro", // the name of the macro to run. this can also be the macro id if you have it (id is more reliable, just in case there are multiple macros with the same name)
-    userId: game.userId // indicate the user that originally created the alert
+    userId: game.userId
 }
 
 TurnAlert.create(alertData);
@@ -133,17 +142,16 @@ TurnAlert.create(alertData);
 
 #### Alert on a specific round of combat
 
-Create a new turn alert that triggers on a specific round of combat at the top of the round.
+Create a new turn alert that triggers on a **specific round of combat** at the **top of the round**.
 
 ```js
-const combatData = game.combat.data;
 const alertData = {
-    combatId: combatData._id, // add the alert to the current combat
+    combatId: game.combat.data._id,
     round: 10, // this, combined with "roundAbsolute: true", indicates that the alert will trigger on round 10.
     roundAbsolute: true, // indicates that the "round" field is absolute
     turnId: null, // the alert will trigger at the top of the round
-    message: "Round 10!", // the message
-    userId: game.userId // indicate the user that originally created the alert
+    message: "Round 10!",
+    userId: game.userId
 }
 
 TurnAlert.create(alertData);
@@ -151,19 +159,18 @@ TurnAlert.create(alertData);
 
 #### Alert at the end of the turn
 
-Create a new turn alert that will trigger at the end of the turn on the next round.
+Create a new turn alert that will trigger at the **end of the turn** on the next round.
 
 ```js
-const combatData = game.combat.data;
 const alertData = {
-    combatId: combatData._id, // add the alert to the current combat
-    createdRound: combatData.round, // the alert was created on the current round of combat
-    round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
-    roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
-    turnId: game.combat.combatant._id, // the alert will trigger on the turn it was created on
+    combatId: game.combat.data._id,
+    createdRound: game.combat.data.round,
+    round: 1,
+    roundAbsolute: false,
+    turnId: game.combat.combatant._id,
     endOfTurn: true, // the alert will trigger at the end of the turn, rather than the start
-    message: "Shield", // the chat message that will be displayed when the alert is triggered
-    userId: game.userId // indicate the user that originally created the alert
+    message: "Occurs at the end of the turn!",
+    userId: game.userId
 }
 
 TurnAlert.create(alertData);
@@ -173,6 +180,48 @@ TurnAlert.create(alertData);
 
 #### Create an alert that begins repeating immediately
 
+Begins repeating in the **next round of combat**, **repeats every round**, and **doesn't expire**.
+
+```js
+const alertData = {
+    combatId: game.combat.data._id,
+    createdRound: game.combat.data.round,
+    round: 1,
+    roundAbsolute: false,
+    turnId: game.combat.combatant._id,
+    repeating: {
+        frequency: 1 // the alert will repeat every round
+    },
+    message: "Triggers every turn",
+    userId: game.userId
+}
+
+TurnAlert.create(alertData);
+```
+
+#### Create an alert that begins repeating after a delay and expires
+
+Begins repeating **5 rounds from now**, **repeats every round**, and **expires 5 rounds after beginning**.
+
+```js
+const alertData = {
+    combatId: game.combat.data._id,
+    createdRound: game.combat.data.round,
+    round: 5,
+    roundAbsolute: false,
+    turnId: game.combat.combatant._id,
+    repeating: {
+        frequency: 1,
+        expire: 5, // this, combined with "expireAbsolute: false" will cause the alert to expire 5 rounds after the initial trigger
+        expireAbsolute: false // indicates that the expire round is relative to the initial trigger round
+    },
+    message: "Starts in 5 turns then repeats every turn for another 5 turns",
+    userId: game.userId
+}
+
+TurnAlert.create(alertData);
+```
+
 ### Advanced Topics
 
 #### Configure alert prior to saving
@@ -180,16 +229,15 @@ TurnAlert.create(alertData);
 This example is the same as the [basic message example above](#message-on-the-next-round), except that it opens the Turn Alert Configuration dialog for editing rather than just creating the alert.
 
 ```js
-const combatData = game.combat.data;
 const alertData = {
-    combatId: combatData._id, // add the alert to the current combat
-    createdRound: combatData.round, // the alert was created on the current round of combat
-    round: 1, // this, combined with "roundAbsolute: false", indicates that the alert will trigger one round from the current round.
-    roundAbsolute: false, // indicates that the "round" field is relative to the "createdRound"
-    turnId: game.combat.combatant._id, // the alert will trigger on the turn it was created on
-    message: "Shield", // the chat message that will be displayed when the alert is triggered
-    userId: game.userId // indicate the user that originally created the alert
+    combatId: game.combat.data._id,
+    createdRound: game.combat.data.round,
+    round: 1,
+    roundAbsolute: false,
+    turnId: game.combat.combatant._id,
+    message: "Super basic, but editable!",
+    userId: game.userId
 }
 
-new TurnAlertConfig(alertData).render(true);
+new TurnAlertConfig(alertData).render(true); // Open the Turn Alert Configuration dialog with the data rather than creating a new alert.
 ```
