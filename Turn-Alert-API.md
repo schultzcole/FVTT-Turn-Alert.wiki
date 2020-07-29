@@ -109,3 +109,15 @@ This method is asynchronous, as it must update the given combat on the server. I
 #### Errors
 
 This method will throw an error if `combatId` does not match a known combat instance, or if `alertId` does not match an alert on the given combat.
+
+## `TurnAlertConfig` Public API
+
+Essentially the only methods on `TurnAlertConfig` that you need to be worried about are the constructor and `render`. `TurnAlertConfig` is a `FormApplication`, so basically anything that will work for a `FormApplication` will work for `TurnAlertConfig`.
+
+The `TurnAlertConfig` constructor takes in a turn alert object that matches the schema above, exactly like `TurnAlert#create`, except that if an `id` is defined, it will update the given alert, rather than creating a new one.
+
+Basic usage should look like so:
+
+```js
+new TurnAlertConfig(alertData).render(true);
+```
