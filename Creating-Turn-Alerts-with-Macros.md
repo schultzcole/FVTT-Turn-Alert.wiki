@@ -1,20 +1,14 @@
+*Written for Turn Alert version 1.1.1*
+
 A collection of helpful snippets and macros. Full working example macros can be found at [the bottom](#example-macros).
 
 ## Toolbox
 
 The toolbox is a list of snippets that you can plug and play to build a creation macro from scratch, or drop into an existing macro to alter its behavior.
 
-### Combat ID
-
-When creating a turn alert, you must provide the ID of the combat that the alert will be added to. In the majority of cases, this will be the currently active combat. You can easily get the current combat id with the following snippet:
-
-```js
-const combatId = game.combat.data._id;
-```
-
 ### Turn ID
 
-A turn alert also requires the id of the turn that it will be added to, or `null` to add the alert to the top of the round. There can be a variety of ways of getting the ID for the turn you want specifically.
+A turn alert requires the id of the turn that it will be added to, or `null` to add the alert to the top of the round. There can be a variety of ways of getting the ID for the turn you want specifically.
 
 #### Current Turn
 
@@ -29,12 +23,21 @@ const turnIndex = 2; // 0-based index of the turn you want to add the alert to.
 const turnId = game.combat.turns[turnIndex]._id;
 ```
 
-#### Specific Combatant (By Name)
+#### Specific Combatant (By Actor Name)
 
-Please note that this snippet might not behave exactly as you want when multiple combatants have the name you are looking for. It will always get the ID of the first combatant in the turn order that has the given name.
+Please note that this snippet might not behave exactly as you want when multiple combatants have the actor name you are looking for. It will always get the ID of the first combatant in the turn order that has the given name.
 
 ```js
-const combatantName = "My Favorite Character"; // Note that this is the *token name* not the *actor name*.
+const combatantName = "My Favorite Character";
+const turnId = game.combat.turns.find(turn => turn.actor.data.name === combatantName)._id;
+```
+
+#### Specific Combatant (By Token Name)
+
+Please note that this snippet might not behave exactly as you want when multiple combatants have the token name you are looking for. It will always get the ID of the first combatant in the turn order that has the given name.
+
+```js
+const combatantName = "My Fav Char";
 const turnId = game.combat.turns.find(turn => turn.token.name === combatantName)._id;
 ```
 
@@ -45,6 +48,15 @@ Useful for applying an alert on the turn of the currently selected token.
 ```js
 // assuming `token` is defined.
 const turnId = game.combat.turns.find(turn => turn.tokenId === token.data._id)._id;
+```
+
+#### Specific Character (By Actor ID)
+
+Useful when a player will be running a macro to create an alert for a specific actor. You can set the actorId however you wish, however this specific example uses the user's "claimed" actor. Note that it will throw an error if the user has not "claimed" an actor (thus it will likely fail for GMs).
+
+```js
+const actorId = game.user.character.data._id;
+const turnId = game.combat.turns.find(turn => turn.actor.data._id === actorId)._id;
 ```
 
 ### Round Number
