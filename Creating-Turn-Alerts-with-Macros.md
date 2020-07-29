@@ -34,7 +34,7 @@ const turnId = game.combat.turns[turnIndex]._id;
 Please note that this snippet might not behave exactly as you want when multiple combatants have the name you are looking for. It will always get the ID of the first combatant in the turn order that has the given name.
 
 ```js
-const combatantName = "My Favorite Actor"; // Note that this is the *token name* not the *actor name*.
+const combatantName = "My Favorite Character"; // Note that this is the *token name* not the *actor name*.
 const turnId = game.combat.turns.find(turn => turn.token.name === combatantName)._id;
 ```
 
