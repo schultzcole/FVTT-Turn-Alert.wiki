@@ -21,7 +21,7 @@ This button is available to GMs only.
 The Turn Alert Configuration dialog is where you will create new alerts and update existing ones.
 It provides mechanisms to specify what round of combat an alert should trigger on, as well as what should happen when it is triggered.
 
-#### Turn Alert on a particular Turn
+#### Turn Alert on a Particular Turn
 
 ![Turn Alert Configuration dialog for a turn](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/turn_alert_2.webp)
 
