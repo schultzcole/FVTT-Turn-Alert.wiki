@@ -1,4 +1,4 @@
-*Written for Turn Alert version 1.2.0*
+*Written for Turn Alert version 1.3.0*
 
 The two main API access points into the Turn Alert system are the `TurnAlert` and `TurnAlertConfig` classes. `TurnAlert` provides static methods for creating (`TurnAlert#create`), updating (`TurnAlert#update`), and deleting (`TurnAlert#delete`) alerts, while `TurnAlertConfig` is used to create and update alerts via a UI.
 
@@ -19,6 +19,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
     message: null,
     recipientIds: [],
     macro: null,
+    args: [],
     userId: game.userId,
 }
 ```
@@ -60,14 +61,18 @@ All turn alerts are defined by a plain old javascript object, which, when active
   - *Default is `[]`*
 - **`macro`:** the ID or name of the macro to execute when the alert triggers. When determining the macro to execute, Turn Alert first checks if this string matches any known Macro IDs (`game.macros.get(alert.macro)`), then checks by Name (`game.macros.getName(alert.macro)`). If `macro` is not `null` or empty, but does not match any known macro ID or Name, an `Error` will be thrown when the alert is triggered. The `TurnAlertConfig` UI will display a warning if the macro ID/Name could not be found, but `TurnAlert#create` and `TurnAlert#update` assume you know what you're doing.
   - *Default is `null`*
+- **`args`:** an array of arguments that will be available to the `macro` defined above. These arguments can be accessed as `args` in the macro.
+  - *Default is `[]`*
 - **`userId`:** the ID of the user that created this alert. The alert message and macro will be executed by this user when the alert is triggered.
   - *Default is `game.userId`*
 
 ## `TurnAlert` Public API
 
-The `TurnAlert` class has three static methods intended for public use: `create`, `update`, and `delete`.
+The `TurnAlert` class has the following static methods intended for public use: `create`, `update`, `delete`, `getAlertById`, `getAlerts`, and `find`.
 
 ### `create`
+
+*Added in Turn Alert 1.0.0*
 
 ```js
 static async create(data)
@@ -83,6 +88,8 @@ This method will throw an error if `combatId` does not match a known combat inst
 
 ### `update`
 
+*Added in Turn Alert 1.0.0*
+
 ```js
 static async update(data)
 ```
@@ -97,6 +104,8 @@ This method will throw an error if `id` is not defined or does not match an aler
 
 ### `delete`
 
+*Added in Turn Alert 1.0.0*
+
 ```js
 static async delete(combatId, alertId)
 ```
@@ -108,6 +117,54 @@ This method is asynchronous, as it must update the given combat on the server. I
 #### Errors
 
 This method will throw an error if `combatId` does not match a known combat instance, or if `alertId` does not match an alert on the given combat.
+
+### `getAlertById`
+
+*Added in Turn Alert 1.3.0*
+
+```js
+static getAlertById(alertId, combatId)
+```
+
+Gets the alert data for the given alert and combat IDs. Combat ID is optional; if it is left undefined or null, it will assume the current combat. Returns `undefined` if `alertId` does not match any alerts on the given combat.
+
+#### Errors
+
+This method will throw an error if `combatId` does not match a known combat instance.
+
+### `getAlerts`
+
+*Added in Turn Alert 1.3.0*
+
+```js
+static getAlertById(combatId)
+```
+
+Returns an array of all alerts on the given combat. Combat ID is optional; if it is left undefined or null, it will assume the current combat.
+
+#### Errors
+
+This method will throw an error if `combatId` does not match a known combat instance.
+
+### `find`
+
+*Added in Turn Alert 1.3.0*
+
+```js
+static find(predicate, combatId)
+```
+
+Returns the first alert on the given combat that matches the given predicate function. Combat ID is optional; if it is left undefined or null, it will assume the current combat.
+
+Exactly identical to 
+
+```
+TurnAlert.getAlerts(combatId).find(predicate);
+```
+
+#### Errors
+
+This method will throw an error if `combatId` does not match a known combat instance.
 
 ## `TurnAlertConfig` Public API
 
