@@ -1,8 +1,10 @@
 *Written for Turn Alert 1.3.0*
 
-A Turn Alert can execute a macro when it is triggered. This *does not* use the built in `Macro#execute` method to execute the macro. When executing a macro from an alert, the context constants `token`, `speaker`, and `actor` have different meaning in that they all refer to the combatant that the alert is attached to. So using `token` in a macro executed by an alert will not refer to the selected token, it will refer to the token whose turn the alert is on.
+A Turn Alert can execute a macro when it is triggered. This *does not* use the built in `Macro#execute` method to execute the macro. When executing a macro from an alert, the context constants `token`, `speaker`, and `actor` have different meaning in that they all refer to the token, speaker, and actor of the combatant that the alert is attached to. So using `token` in a macro executed by an alert will not refer to the selected token, it will refer to the token whose turn the alert is on.
 
-Note that the `character` constant is unchanged, it will still refer to the user's claimed character.
+Note that `actor` refers to the "prototype" actor that the combatant is an instance of. This is consistent with core behavior for macros. If you want the specific actor instance (to update or otherwise), use `token.actor`.
+
+Also note that the `character` constant is unchanged, it will still refer to the user's claimed character.
 
 ## Arguments
 
