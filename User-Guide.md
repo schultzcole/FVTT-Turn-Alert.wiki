@@ -1,3 +1,5 @@
+*Written for Turn Alert 1.3.0*
+
 A guide to using Turn Alert and its UI.
 
 ## User Interface
@@ -91,3 +93,5 @@ The "+" button opens the Turn Alert Configuration dialog to create an alert for 
   If the chat message is too long to be displayed here, you can edit the alert to read the full message.
   - **Edit Alert Button:** pulls up the Turn Alert Configuration dialog so that you can view the full details, edit, and save the alert.
   - **Delete Alert Button:** deletes the alert.
+
+While the Combat Alerts window is available for players, players will only be able to see combatants that they own. Additionally, they will only be able to see/edit/delete alerts that they themselves created. Other alerts (even on combatants that they own), will not be visible to players.
