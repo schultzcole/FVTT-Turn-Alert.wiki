@@ -10,13 +10,8 @@ Interacting with *Turn Alert* begins in the combat tracker:
 
 ![Combat tracker with additional Turn Alert buttons](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/combat_tracker.webp)
 
-- **Add Alert:** an additional option to add a new turn alert has been added to the combatant context menu.
-Clicking on **Add Alert** will open the Turn Alert Configuration dialog.
-The Turn Alert Configuration dialog is where you create new and edit existing Turn Alerts.  
-The option to add an alert is available to GMs, but is also available for players for combatants that they own.
-- **View Combat Alerts:** at the top of the combat tracker is a new alert icon, which opens the Combat Alerts window.
-The Combat Alerts window provides a way to view, add, edit, and delete all alerts for a given combat.  
-This button is available to GMs only.
+- **Add Alert:** an additional option to add a new turn alert has been added to the combatant context menu. Clicking on **Add Alert** will open the [Turn Alert Configuration dialog](#turn-alert-configuration-dialog). The Turn Alert Configuration dialog is where you create new and edit existing Turn Alerts. The option to add an alert is available to GMs for all combatants, but is also available for players for combatants that they own.
+- **View Combat Alerts:** at the top of the combat tracker is a new alert icon, which opens the [Combat Alerts window](#combat-alerts-window). The Combat Alerts window provides a way to view, add, edit, and delete all alerts for a given combat.
 
 ### Turn Alert Configuration Dialog
 
