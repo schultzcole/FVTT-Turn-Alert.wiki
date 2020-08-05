@@ -133,7 +133,21 @@ This method will throw an error if `combatId` does not match a known combat inst
 static getAlertById(alertId, combatId)
 ```
 
-Gets the alert data for the given alert and combat IDs. Combat ID is optional; if it is left undefined or null, it will assume the current combat. Returns `undefined` if `alertId` does not match any alerts on the given combat.
+Gets the alert data for the given alert and combat IDs. Combat ID is optional; if it is left `undefined` or `null`, it will assume the current combat. Returns `undefined` if `alertId` does not match any alerts on the given combat.
+
+#### Errors
+
+This method will throw an error if `combatId` does not match a known combat instance.
+
+### `getAlertByName`
+
+*Added in Turn Alert 1.4.0*
+
+```js
+static getAlertByName(alertName, combatId)
+```
+
+Gets the first alert with a name that matches `alertName`. Combat ID is optional; if it is left `undefined` or `null`, it will assume the current combat. Returns `undefined` if `alertId` does not match any alerts on the given combat.
 
 #### Errors
 
@@ -147,7 +161,7 @@ This method will throw an error if `combatId` does not match a known combat inst
 static getAlertById(combatId)
 ```
 
-Returns an array of all alerts on the given combat. Combat ID is optional; if it is left undefined or null, it will assume the current combat.
+Returns an array of all alerts on the given combat. Combat ID is optional; if it is left `undefined` or `null`, it will assume the current combat.
 
 #### Errors
 
@@ -163,9 +177,9 @@ static find(predicate, combatId)
 
 Returns the first alert on the given combat that matches the given predicate function. Combat ID is optional; if it is left undefined or null, it will assume the current combat.
 
-Exactly identical to 
+Exactly identical to
 
-```
+```js
 TurnAlert.getAlerts(combatId).find(predicate);
 ```
 
