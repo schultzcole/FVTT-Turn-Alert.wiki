@@ -1,4 +1,4 @@
-*Written for Turn Alert 1.3.0*
+*Written for Turn Alert 1.4.0*
 
 A guide to using Turn Alert and its UI.
 
