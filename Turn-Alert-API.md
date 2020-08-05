@@ -62,6 +62,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
 - **`macro`:** the ID or name of the macro to execute when the alert triggers. When determining the macro to execute, Turn Alert first checks if this string matches any known Macro IDs (`game.macros.get(alert.macro)`), then checks by Name (`game.macros.getName(alert.macro)`). If `macro` is not `null` or empty, but does not match any known macro ID or Name, an `Error` will be thrown when the alert is triggered. The `TurnAlertConfig` UI will display a warning if the macro ID/Name could not be found, but `TurnAlert#create` and `TurnAlert#update` assume you know what you're doing.
   - *Default is `null`*
 - **`args`:** an array of arguments that will be available to the `macro` defined above. These arguments can be accessed as `args` in the macro.
+  - Some additional details on usage can be found [here](https://github.com/schultzcole/FVTT-Turn-Alert/wiki/Triggering-Macros-from-a-Turn-Alert#arguments).
   - *Default is `[]`*
 - **`userId`:** the ID of the user that created this alert. The alert message and macro will be executed by this user when the alert is triggered.
   - *Default is `game.userId`*
