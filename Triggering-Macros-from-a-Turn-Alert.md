@@ -42,7 +42,7 @@ At this time (and probably in perpetuity), macro arguments can only be used when
 
 ## Compatibility
 
-Please note that macros triggered from an alert are *not* currently compatible with the "advanced macros" feature from The Furnace. This is because Turn Alert uses a non-standard execute method in order to change the contextual constants used for the macro. I will investigate compatibility, but I make no promises.
+Please note that macros triggered from an alert are *not* compatible with the "advanced macros" feature from The Furnace. This is because Turn Alert uses a non-standard execute method in order to change the contextual constants used for the macro.
 
 If your macro uses `return` or `await`, that will not work out of the box, however you can easily work around this issue by wrapping your macro code in a function:
 
