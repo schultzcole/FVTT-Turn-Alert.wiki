@@ -1,4 +1,4 @@
-*Written for Turn Alert version 1.3.0*
+*Written for Turn Alert version 1.4.0*
 
 The two main API access points into the Turn Alert system are the `TurnAlert` and `TurnAlertConfig` classes. `TurnAlert` provides static methods for creating (`TurnAlert#create`), updating (`TurnAlert#update`), and deleting (`TurnAlert#delete`) alerts, while `TurnAlertConfig` is used to create and update alerts via a UI.
 
@@ -9,6 +9,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
 ```js
 {
     id: null,
+    name: null,
     combatId: game.combat.data._id,
     createdRound: game.combat.data.round,
     round: 0,
@@ -16,6 +17,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
     turnId: null,
     endOfTurn: false,
     repeating: null,
+    label: null,
     message: null,
     recipientIds: [],
     macro: null,
@@ -26,9 +28,11 @@ All turn alerts are defined by a plain old javascript object, which, when active
 
 ### Property Descriptions
 
-- **`id`:** The ID of the alert is set automatically when creating a new Turn Alert. When updating an alert, the id of the passed in alert object is used to determine which alert to update. You should never need to set this manually (in fact, if you do set it manually when creating a new alert, it will be overwritten).  
+- **`id`:** the ID of the alert is set automatically when creating a new Turn Alert. When updating an alert, the id of the passed in alert object is used to determine which alert to update. You should never need to set this manually (in fact, if you do set it manually when creating a new alert, it will be overwritten).  
   - *Default is `null`, but will be set automatically in `TurnAlert#create`*
-- **`combatId`:** The ID of the combat to which this alert will be added.
+- **`name`:** a name by which this alert can be identified programmatically. You can use this for whatever you want really, but typically it should be a name unique to the effect that the alert corresponds to.
+  - *Default is `null`*
+- **`combatId`:** the ID of the combat to which this alert will be added.
   - *Default is `game.combat.data._id`*
 - **`createdRound`:** the round number in which the alert was created. Used to determine trigger turn when `roundAbsolute` is false.
   - *Default is `game.combat.data.round`*
@@ -55,7 +59,9 @@ All turn alerts are defined by a plain old javascript object, which, when active
   - **`expireAbsolute`:** determines behavior of the `expire` property. When `false`, the `expire` property is considered to be relative to the first round on which this alert triggered. When `true`, the `expire` property is considered to be absolute (or relative to round 0 of the combat if you prefer to think of it that way).
     - *Default is `false`*
   - *`repeating` defaults to `null`*
-- **`message`:** the chat message that will be displayed when the alert triggers. When `null` or empty, no chat message will be displayed.
+- **`label`:** the string that will be shown for this alert in the Combat Alerts window.
+  - *Default is `null`*
+- **`message`:** the chat message that will be displayed when the alert triggers. When `null` or empty, no chat message will be displayed. HTML and inline rolls in this field will be rendered correctly when the chat message is created.
   - *Default is `null`*
 - **`recipientIds`:** an array of user IDs to which the alert `message` will be whispered. If the array is empty, it will be a public message.
   - *Default is `[]`*
