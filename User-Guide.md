@@ -20,7 +20,11 @@ It provides mechanisms to specify what round of combat an alert should trigger o
 
 #### Turn Alert on a Particular Turn
 
-![Turn Alert Configuration dialog for a turn](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/turn_alert_2.webp)
+![Turn Alert Configuration dialog for a turn](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/turn_alert_3.webp)
+
+- **Label:** the label that will be shown for this alert in the [Combat Alerts window](#combat-alerts-window).
+
+---
 
 - **Trigger round:** here you can specify what round the alert will trigger on.
 If **Absolute round number** is *unchecked*, the alert will trigger this many rounds after the current round.  
@@ -52,7 +56,7 @@ You can select multiple users by CTRL- or CMD-clicking on multiple users.
 
 A turn alert can be set to trigger at the top of a round of combat, rather than on any individual combatant's turn. When creating a top of the round alert, the Turn Alert Configuration dialog looks like this:
 
-![Turn Alert Configuration dialog for a top of the round alert](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/top_of_round_alert.webp)
+![Turn Alert Configuration dialog for a top of the round alert](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/top_of_round_alert_2.webp)
 
 There are a couple of notable differences:
 
@@ -65,7 +69,7 @@ Other than that, it should behave the same way.
 
 The combat alerts window is where you can view, add, edit, or delete alerts for the current combat.
 
-![The Combat Alerts window](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/combat_alerts_2.webp)
+![The Combat Alerts window](https://f002.backblazeb2.com/file/cws-images/FVTT-Turn-Alert/combat_alerts_3.webp)
 
 - **Current Turn Information:** for convenience, the current round, turn, and initiative are displayed in the top left corner of this window.
 - **Delete All Alerts:** this button deletes all alerts in the current combat.
@@ -76,16 +80,22 @@ The "+" button opens the Turn Alert Configuration dialog to create an alert for 
   - **Alert Indicators:** first is a listing of several indicators to give a condensed summary of the alert.
   There are 3 indicators that can appear for each alert:
     - **Round indicator:** displays the round that this alert will trigger on, as well as an hourglass icon which indicates whether the alert will trigger at the start or end of the turn.
-    Hovering your cursor over this indicator will give a more verbose explanation of alert's trigger.  
+    Hovering on this indicator will give a more verbose explanation of alert's trigger.  
     For repeating alerts, this will display the next round that the alert will trigger on.  
     An example of the hourglass icon indicating the end of the round can be seen on the Dire Wolf's turn in the image above.
-    - **Repeating indicator:** indicates that this alert repeats, as well as how frequently it repeats.  
+    - **Repeating indicator:** indicates that this alert repeats, as well as how frequently it repeats.
+    Hovering on this indicator will show a more verbose explanation of the alert repetition.  
     An example of this indicator can be seen on the Wolf's and Dire Wolf's turns in the image above.
+    - **Chat Message indicator:** indicates that this alert will print a chat message when it triggers.
+    Hovering on this indicator will show the contents chat message.  
+    An example of this indicator can be seen under the "Top of Round" turn in the image above.
+    - **Whisper Recipients indicator:** indicates that this alert's chat message will be whispered to a subset of players.
+    Hovering on this indicator will show a list of the users that the chat message will be whispered to.  
+    An example of this indicator can be seen under the "Top of Round" turn in the image above.
     - **Macro indicator:** indicates that a macro is set to execute when this alert triggers.
-    Hovering your cursor over this tag will give the name of the macro that will execute.  
+    Hovering on this indicator will give the name of the macro that will execute.  
     An example of this indicator can be seen on the Wolf's turn in the image above.
-  - **Chat Message:** shows a truncated version of the chat message that will be sent when the alert is triggered.
-  If the chat message is too long to be displayed here, you can edit the alert to read the full message.
+  - **Label:** shows this alert's Label so it can easily be identified without needing to edit the alert.
   - **Edit Alert Button:** pulls up the Turn Alert Configuration dialog so that you can view the full details, edit, and save the alert.
   - **Delete Alert Button:** deletes the alert.
 
