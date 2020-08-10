@@ -75,7 +75,7 @@ All turn alerts are defined by a plain old javascript object, which, when active
 
 ## `TurnAlert` Public API
 
-The `TurnAlert` class has the following static methods intended for public use: `create`, `update`, `delete`, `getAlertById`, `getAlerts`, and `find`.
+The `TurnAlert` class has the following static methods intended for public use: `create`, `update`, `delete`, `getAlertById`, `getAlertByName`, `getAlerts`, and `find`.
 
 ### `create`
 
